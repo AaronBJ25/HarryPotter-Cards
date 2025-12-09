@@ -1,0 +1,85 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+header {
+
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+
+    & .header__logo {
+        max-width: 150px;
+    }
+}
+
+#character__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-auto-rows: auto;
+    padding: 0 1rem;
+    gap: 1.5rem;
+
+    .character__card {
+
+        color: white;
+        position: relative;
+        display: flex;
+        width: 100%;
+        
+        & #img__block {
+
+            width: 100%;
+            z-index: 2;
+            transition: 1.5s;
+
+            &:hover {
+                z-index: 0;
+            }
+
+        }
+
+        & .card__content {
+            position: absolute;
+            bottom: 0;
+            left: 5px;
+            z-index: 1;
+
+            & .character__name {
+                font-family: 'DM Serif Display';
+            }
+
+            & span {
+                font-family: 'DM Sans';
+                text-transform: capitalize;
+            }
+        }
+
+        &.Gryffindor {
+            background: linear-gradient(to right bottom, #740001, #d60004a9);
+        }
+
+        &.Hufflepuff {
+            background: linear-gradient(to right bottom, #ffdb00, #c6ab00a9);
+        }
+
+        &.Ravenclaw {
+            background: linear-gradient(to right bottom, #0e1a40, #002cbea9);
+        }
+
+        &.Slytherin {
+            background: linear-gradient(to right bottom, #1a472a, #006825a9);
+        }
+
+    }
+
+    
+}
